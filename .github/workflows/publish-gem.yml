@@ -1,0 +1,34 @@
+name: Publish Polo Gem to Artifactory (Manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to publish (e.g., 0.6.0.stackadapt.2)"
+        required: true
+        type: string
+
+jobs:
+  publish_gem:
+    name: Publish gem to Artifactory
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Update version
+        run: |
+          sed -i 's/VERSION = ".*"/VERSION = "${{ inputs.version }}"/' lib/polo/version.rb
+          cat lib/polo/version.rb
+        
+      - name: Publish to Artifactory
+        run: |
+          source /vault/secrets/artifactory.config
+          ./.github/scripts/publish-gem.sh $username $access_token
+        shell: bash
