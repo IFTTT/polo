@@ -11,7 +11,7 @@ module Polo
     # Public: Traverses the dependency tree and collects every SQL query.
     #
     # This is done by wrapping a top level call to includes(...) with a
-    # ActiveSupport::Notifications block and collecting every generate SQL query.
+    # ActiveSupport::Notifications block and collecting every generated SQL query.
     #
     def collect
       unprepared_statement do
