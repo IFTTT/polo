@@ -82,8 +82,8 @@ module Polo
     # their set values (for Rails >= 4.x).
     #
     # From Rails 4.2 onwards, for some reason attributes with custom serializers
-    # wouldn't be properly serialized automatically. That's why explict
-    # 'type_cast' call are necessary.
+    # wouldn't be properly serialized automatically. That's why explicit
+    # 'type_cast' calls are necessary.
     #
     module ActiveRecordFour
       def insert_values(record)
